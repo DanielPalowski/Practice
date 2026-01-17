@@ -8,13 +8,14 @@ namespace Practice
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
             //TemperatureConvertorStarter(); 
             //NumberAnalyzerStarter();
             //PasswordValidationStarter();
             //StudentGradesStarter();
-            FileWorkerStarter();
+            //FileWorkerStarter();
+            await APICallerStarter();
         }
         public static void TemperatureConvertorStarter()
         {
@@ -41,6 +42,11 @@ namespace Practice
         {
             FileWorker fileWorker = new FileWorker();
             fileWorker.WriteToFile();
+        }
+        public static async Task APICallerStarter()
+        {
+            APICaller aPICaller = new APICaller();
+            await aPICaller.MainCallerAsync();
         }
 
     }
