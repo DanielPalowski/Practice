@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Configuration;
 
 namespace Practice
 {
@@ -24,13 +25,14 @@ namespace Practice
             public double temp_c { get; set; }
             public int humidity { get; set; }
         }
-        protected class ApiKey
-        {
-            public static string apiKeyVar = "e30a2298f23e4b1cbef211839261501";
-        }
         protected static string GetApiURL(string city)
         {
-            return $"https://api.weatherapi.com/v1/current.json?key={ApiKey.apiKeyVar}&q={city}";
+            var config = new ConfigurationBuilder()
+                .AddJsonFile("appsettings.json")
+                .Build();
+
+            string apiKey = config["ApiKey"];
+            return $"https://api.weatherapi.com/v1/current.json?key={apiKey}&q={city}";
         }
     }
 }
